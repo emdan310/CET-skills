@@ -44,6 +44,9 @@ In Claude Code you can just say "add this skill to the CET skills repo" or "upda
 
 ## Setting up a person (one screen-share, once)
 
+The full guide, which a person or their Claude can follow, is [`SETUP.md`](SETUP.md). In short:
+
+
 1. They accept the invitation to this repository on GitHub.
 2. They sign in to GitHub on their computer, so git can read this private repository. Installing the GitHub CLI and running `gh auth login` is the simplest way; GitHub Desktop also works.
 3. Run the first sync by hand and check it works:
