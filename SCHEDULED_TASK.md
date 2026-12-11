@@ -8,7 +8,7 @@ Copy everything in the box as the task's prompt:
 Update my CET skills.
 
 1. If the folder ~/.cet-skills does not exist yet, run:
-   git clone https://github.com/emdan310/cet-skills.git ~/.cet-skills
+   git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills
 2. Run:
    python3 ~/.cet-skills/sync.py
    (On Windows, use python instead of python3.)

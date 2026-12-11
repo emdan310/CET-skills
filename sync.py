@@ -28,7 +28,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DEFAULT_REPO_URL = "https://github.com/emdan310/cet-skills.git"
+DEFAULT_REPO_URL = "https://github.com/emdan310/CET-skills.git"
 HOME = Path.home()
 MANIFEST_NAME = ".cet-skills.json"
 

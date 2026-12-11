@@ -52,7 +52,7 @@ The full guide, which a person or their Claude can follow, is [`SETUP.md`](SETUP
 3. Run the first sync by hand and check it works:
 
    ```bash
-   git clone https://github.com/emdan310/cet-skills.git ~/.cet-skills
+   git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills
    ```
 
    ```bash

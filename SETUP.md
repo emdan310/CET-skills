@@ -2,14 +2,14 @@
 
 This gets CET's shared Claude skills onto your computer and keeps them up to date every Sunday. It takes about five minutes, once.
 
-Repository: https://github.com/emdan310/cet-skills
+Repository: https://github.com/emdan310/CET-skills
 
 ## The easy way: let Claude do it
 
 Open Claude Code on your computer (the desktop app or the terminal) and paste this:
 
 ```
-Set me up for CET skills. Clone https://github.com/emdan310/cet-skills.git into ~/.cet-skills, then read ~/.cet-skills/SETUP.md and follow the section "Steps" from the top. Stop and tell me if anything fails.
+Set me up for CET skills. Clone https://github.com/emdan310/CET-skills.git into ~/.cet-skills, then read ~/.cet-skills/SETUP.md and follow the section "Steps" from the top. Stop and tell me if anything fails.
 ```
 
 If you'd rather do it yourself, follow the steps below.
@@ -33,7 +33,7 @@ On Windows, use `python` wherever this guide says `python3`.
 Then check you can reach the private repository:
 
 ```bash
-git ls-remote https://github.com/emdan310/cet-skills.git HEAD
+git ls-remote https://github.com/emdan310/CET-skills.git HEAD
 ```
 
 If that prints a line of letters and numbers, you're in. If it asks for a username or says "Repository not found":
@@ -46,7 +46,7 @@ If that prints a line of letters and numbers, you're in. If it asks for a userna
 Skip this if `~/.cet-skills` already exists.
 
 ```bash
-git clone https://github.com/emdan310/cet-skills.git ~/.cet-skills
+git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills
 ```
 
 ### 3. Install the skills
@@ -71,7 +71,7 @@ In the Claude desktop app, create a new scheduled task:
 Update my CET skills.
 
 1. If the folder ~/.cet-skills does not exist yet, run:
-   git clone https://github.com/emdan310/cet-skills.git ~/.cet-skills
+   git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills
 2. Run:
    python3 ~/.cet-skills/sync.py
    (On Windows, use python instead of python3.)
