@@ -81,7 +81,7 @@ def check_skill(folder):
         for number, line in enumerate(lines, 1):
             for label, pattern in SECRETS:
                 if pattern.search(line):
-                    problems.append(f"{path.relative_to(SKILLS)}:{number} looks like a {label}")
+                    problems.append(f"{path.relative_to(folder.parent)}:{number} looks like a {label}")
     return problems
 
 

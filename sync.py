@@ -90,6 +90,23 @@ def install(source, target):
         shutil.rmtree(staging, ignore_errors=True)
 
 
+def adopt(repo_dir, target_dir, name):
+    """Install one skill from the repo copy and record it, replacing whatever is there.
+
+    Used after publishing, so the publisher's own copy matches what was pushed.
+    """
+    source = repo_dir / "skills" / name
+    target_dir.mkdir(parents=True, exist_ok=True)
+    install(source, target_dir / name)
+    manifest_path = target_dir / MANIFEST_NAME
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        manifest = {}
+    manifest.setdefault("skills", {})[name] = {"version": version_of(source), "hash": folder_hash(source)}
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def sync(repo_dir, target_dir, dry_run=False, force=False):
     source_dir = repo_dir / "skills"
     if not source_dir.is_dir():

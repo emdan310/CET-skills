@@ -84,7 +84,7 @@ If the script fails because this computer can't sign in to GitHub, tell me that 
 
 Run the scheduled task once by hand. It should say every skill is unchanged, because step 3 already installed them. Then start a new Claude conversation and ask "what CET skills do you have?".
 
-You're done. From now on, new and updated skills arrive every Sunday. To get them sooner, run `python3 ~/.cet-skills/sync.py` any time.
+You're done. From now on, new and updated skills arrive every Sunday. To get them sooner, say "sync my skills" to Claude Code, or run `python3 ~/.cet-skills/sync.py`. To share a skill with the team, say "publish this skill".
 
 ## If something goes wrong
 

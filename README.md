@@ -21,26 +21,28 @@ CET Sandbox's shared Claude skills. One folder per skill in `skills/`. Everyone 
 
 Skills are installed into `~/.claude/skills`, where Claude Code reads personal skills.
 
-## Adding or updating a skill
+## Syncing and publishing: one phrase each
 
-1. Put the skill in `skills/<name>/SKILL.md`. `<name>` is lowercase words joined by hyphens and matches `name` in the front matter.
-2. The front matter needs `name`, `description` and a `metadata` block with at least `version`:
+Once a person is set up, the `skill-sync` skill is installed in their Claude, so in Claude Code they can just say:
 
-   ```
-   ---
-   name: meeting-recap
-   description: One sentence on what the skill does and when to use it.
-   metadata:
-     version: 1.0.0
-     owner: David
-     change: New skill.
-   ---
-   ```
+- **"Sync my skills"** to get every new and updated skill now, instead of waiting for Sunday.
+- **"Publish this skill"** (or "push my sponsor outreach skill to the team") to share a new skill or an update. Claude asks for one sentence on what changed, shows what it will do, then publishes. Publishing needs write access to this repository.
 
-3. Raise `version` whenever you change a skill, so people can see what they have.
-4. Run `python3 check.py`, then push to `main`.
+Behind those phrases are two scripts, which also work on their own:
 
-In Claude Code you can just say "add this skill to the CET skills repo" or "update the meeting recap skill"; `CLAUDE.md` tells Claude the steps.
+```bash
+python3 ~/.cet-skills/sync.py
+```
+
+```bash
+python3 ~/.cet-skills/publish.py SKILL --change "What changed, in one sentence."
+```
+
+`SKILL` can be a skill folder, a `.zip` downloaded from Claude, or the name of a skill in `~/.claude/skills`. The publish script sets the version (1.0.0 for a new skill, the next number for an update; `--minor` for a bigger change), records the owner and the change, runs the same check GitHub runs, pushes, and updates the publisher's own copy. If nothing in the skill changed, it publishes nothing.
+
+## Editing skills by hand
+
+You can also edit `skills/<name>/SKILL.md` here directly. The front matter needs `name` (matching the folder), `description`, and `metadata` with `version`, `owner` and `change`. Raise `version` on every change, run `python3 check.py`, and push to `main`.
 
 ## Setting up a person (one screen-share, once)
 

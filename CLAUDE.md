@@ -2,18 +2,16 @@
 
 Shared Claude skills for the CET Sandbox team. Each skill is a folder in `skills/` with a `SKILL.md`. Team members pull them weekly with `sync.py`.
 
-## Adding a skill
+## Adding or updating a skill
 
-When someone hands you a skill (a zip, a folder or pasted text) and asks to add it, publish it or push it:
+When someone hands you a skill (a zip, a folder or pasted text) and asks to add, publish, push or update it, use the publish script rather than editing files by hand:
 
-1. Put it in `skills/<name>/`, where `<name>` is lowercase words joined by hyphens and equals `name` in the front matter. Keep any extra files it came with.
-2. Make sure the front matter has `name`, `description` and a `metadata` block with `version` (`1.0.0` for a new skill), `owner` (the author's first name; ask if unknown) and `change` (one short sentence). Leave the skill's own instructions below the front matter unchanged.
-3. Run `python3 check.py` and fix what it reports. If it flags something that looks like a password, token or key, stop and tell the person. Never work around that check.
-4. Commit and push to `main`. Pushing is what shares it with the team, so a request to add or publish a skill is a request to push.
+1. If the skill was pasted or written in the conversation, save it as a folder with a `SKILL.md` first.
+2. Get one sentence on what's new or what changed; ask if it wasn't given.
+3. Run `python3 publish.py SOURCE --change "..." --dry-run`, show the result, then run it without `--dry-run`. Add `--minor` when the skill now does something new, `--owner NAME` if asked.
+4. If it reports something that looks like a password, token or key, stop and tell the person. Never work around that check.
 
-## Updating a skill
-
-Same steps. Raise `version` every time the files change (last number for a small fix, middle number when the skill does something new) and rewrite `change` to say what changed this time.
+Pushing to `main` is what shares a skill with the team, so a request to publish is a request to push.
 
 ## Rules
 
