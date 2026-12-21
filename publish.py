@@ -173,7 +173,7 @@ def main():
             staged = Path(tmp) / "staged" / name
             shutil.copytree(source, staged, ignore=shutil.ignore_patterns(".*", "__MACOSX"))
             if existing and content_fingerprint(staged) == content_fingerprint(dest):
-                print(f"{name} is the same as the published v{existing}. Nothing to publish.")
+                print(f"Nothing to publish: {name} is the same as the published {existing}.")
                 return
             own = meta.get("version", "")
             if not existing:
@@ -199,7 +199,7 @@ def main():
 
             action = f"Updated {name} {existing} -> {version}" if existing else f"Added {name} {version}"
             if args.dry_run:
-                print(f"Dry run, nothing published. Would have: {action} ({args.change})")
+                print(f"Ready to publish {name} {version} ({'update from ' + existing if existing else 'new skill'}): {args.change}")
                 return
 
             if dest.exists():
@@ -218,13 +218,12 @@ def main():
                 sync.run_git(["push", "origin", "HEAD:main"], cwd=repo_dir)
             sync.adopt(repo_dir, target_dir, name)
         except (RuntimeError, ValueError, OSError, zipfile.BadZipFile) as error:
-            print(f"Not published: {error}")
+            print(f"Not published: {str(error).splitlines()[-1]}")
             if "403" in str(error) or "denied" in str(error).lower():
                 print("Your GitHub account can read the repository but not write to it. Ask Emmett for write access.")
             sys.exit(1)
 
-    print(f"Published. {action}: {args.change}")
-    print("The team gets it at their next sync (Sundays, or whenever they say \"sync my skills\").")
+    print(f"Published {name} {version}. The team gets it at their next sync.")
 
 
 if __name__ == "__main__":

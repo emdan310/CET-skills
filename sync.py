@@ -165,6 +165,35 @@ def sync(repo_dir, target_dir, dry_run=False, force=False):
     return report
 
 
+def summary_line(report, dry_run=False):
+    """One line saying what happened, for people and for Claude to repeat."""
+    total = len(report["added"]) + len(report["updated"]) + len(report["unchanged"])
+    parts = []
+    if report["added"]:
+        parts.append("added " + ", ".join(i.split()[0] for i in report["added"]))
+    if report["updated"]:
+        parts.append("updated " + ", ".join(i.split()[0] for i in report["updated"]))
+    if report["removed"]:
+        parts.append("removed " + ", ".join(report["removed"]))
+    if dry_run:
+        return ("Would have " + "; ".join(parts) + ".") if parts else f"Nothing to change ({total} skills)."
+    if not parts:
+        return f"Your CET skills are up to date ({total} skills)."
+    return "Synced: " + "; ".join(parts) + ". New versions apply from your next conversation."
+
+
+def notify(title, message):
+    """Best-effort desktop notification; silently does nothing where it can't."""
+    try:
+        if sys.platform == "darwin":
+            script = f"display notification {json.dumps(message)} with title {json.dumps(title)}"
+            subprocess.run(["osascript", "-e", script], capture_output=True, timeout=10)
+        elif shutil.which("notify-send"):
+            subprocess.run(["notify-send", title, message], capture_output=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
 def main():
     parser = argparse.ArgumentParser(description="Pull the newest CET skills into this computer's Claude.")
     parser.add_argument("--repo-url", default=os.environ.get("CET_SKILLS_REPO", DEFAULT_REPO_URL))
@@ -173,6 +202,8 @@ def main():
     parser.add_argument("--no-pull", action="store_true", help="use the repo copy as it is, without contacting GitHub")
     parser.add_argument("--dry-run", action="store_true", help="show what would change without changing anything")
     parser.add_argument("--force", action="store_true", help="also replace CET skills you edited on this computer")
+    parser.add_argument("--verbose", action="store_true", help="list every skill and where it was installed")
+    parser.add_argument("--notify", action="store_true", help="show a desktop notification when something changed or failed")
     args = parser.parse_args()
 
     repo_dir, target_dir = Path(args.repo_dir).expanduser(), Path(args.target).expanduser()
@@ -180,20 +211,31 @@ def main():
         commit = "local copy" if args.no_pull else update_repo(repo_dir, args.repo_url)
         report = sync(repo_dir, target_dir, dry_run=args.dry_run, force=args.force)
     except (RuntimeError, OSError) as error:
-        print(f"CET skills sync failed: {error}")
+        hint = f"Sync didn't work: {str(error).splitlines()[-1]}"
         if "Authentication" in str(error) or "could not read Username" in str(error) or "not found" in str(error):
-            print("This computer can't reach the private repository. Sign in to GitHub on this computer, then run it again.")
+            hint = "Sync didn't work: this computer isn't signed in to GitHub. Run gh auth login, then try again."
+        print(hint)
+        if args.notify:
+            notify("CET skills sync failed", hint)
         sys.exit(1)
 
-    prefix = "Dry run, nothing changed. " if args.dry_run else ""
-    print(f"{prefix}CET skills synced from {commit} into {target_dir}")
-    labels = [("added", "Added"), ("updated", "Updated"), ("removed", "Removed"), ("skipped", "Needs a look")]
-    for key, label in labels:
-        for item in report[key]:
-            print(f"  {label}: {item}")
-    print(f"  Unchanged: {len(report['unchanged'])}")
-    if report["added"] or report["updated"] or report["removed"]:
-        print("New and updated skills apply from your next Claude conversation.")
+    labels = [("added", "Added"), ("updated", "Updated"), ("removed", "Removed")]
+    print(summary_line(report, dry_run=args.dry_run))
+    for item in report["skipped"]:
+        print(f"  Needs a look: {item}")
+    if args.verbose:
+        for key, label in labels:
+            for item in report[key]:
+                print(f"  {label}: {item}")
+        print(f"  Unchanged: {len(report['unchanged'])}  (from {commit}, into {target_dir})")
+    if args.notify and not args.dry_run:
+        parts = [f"{len(report[k])} {label.lower()}" for k, label in labels[:3] if report[k]]
+        if report["skipped"]:
+            parts.append(f"{len(report['skipped'])} need a look")
+        if parts:
+            names = [item.split()[0].rstrip(":") for k in ("added", "updated") for item in report[k]]
+            detail = ("New or updated: " + ", ".join(names) + ". ") if names else ""
+            notify("CET skills: " + ", ".join(parts), detail + "They apply from your next Claude conversation.")
 
 
 if __name__ == "__main__":
