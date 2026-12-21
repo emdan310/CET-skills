@@ -2,9 +2,10 @@
 name: skill-sync
 description: Syncs CET Sandbox's shared Claude skills with the CET-skills GitHub repository. Use when the person says "sync my skills", "skill sync", "update my skills", "get the latest CET skills", or asks to publish, push, share, add or update a skill for the CET team.
 metadata:
-  version: 1.1.0
+  title: Skill sync
+  version: 1.2.0
   owner: Emmett
-  change: Replies in one line.
+  change: Replies in one line, then lists every skill available.
 ---
 
 # Skill sync
@@ -13,20 +14,27 @@ Two jobs: get the team's newest skills, or publish a skill so the whole team get
 
 ## How to reply
 
-Reply in one line, in plain words. No steps, no lists, no file paths, no command output. Examples:
+Start with one line in plain words saying what happened. No steps, no file paths, no command output. Examples:
 
 - "You're up to date."
 - "Synced: added quick-tldr, updated meeting-recap. They work from your next conversation."
 - "Published meeting-recap 1.0.2. The team gets it at their next sync."
 - "That didn't work: this computer isn't signed in to GitHub. Run gh auth login, then try again."
 
-Only add a second line when the script printed "Needs a look", and then say it plainly in one sentence.
+If the script printed "Needs a look", add one plain sentence about it.
+
+After a sync or a setup that worked, finish with every skill available, from the "Your CET skills" lines the script printed: one bullet each, the name in bold, then its one-line summary. For example:
+
+- **Meeting recap**: Turns raw meeting notes or a transcript into a short recap with decisions, action items and open questions.
+- **Quick TL;DR**: Turns any long text into a three-line TL;DR.
+
+After a publish, or when something didn't work, don't add the list.
 
 ## Sync
 
-If `~/.cet-skills` doesn't exist, the person isn't set up yet: run `git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh` and reply with its last line.
+If `~/.cet-skills` doesn't exist, the person isn't set up yet: run `git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh` and reply as described above.
 
-Otherwise run `python3 ~/.cet-skills/sync.py` and turn its first line into your one-line reply. Only use `--force` if the person asks to replace skills they edited themselves.
+Otherwise run `python3 ~/.cet-skills/sync.py` and reply as described above. Only use `--force` if the person asks to replace skills they edited themselves.
 
 ## Publish
 

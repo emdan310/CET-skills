@@ -115,3 +115,4 @@ fi
 if [ "$SCHEDULE" = "daily" ]; then WHEN_TEXT="every day"; else WHEN_TEXT="every Sunday"; fi
 say "You're connected and syncing: CET skills are installed and update $WHEN_TEXT. Start a new Claude Code conversation to use them."
 printf '%s\n' "$RESULT" | grep "Needs a look" || true
+printf '%s\n' "$RESULT" | sed -n '/^Your CET skills:/,$p'

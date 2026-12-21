@@ -2,6 +2,7 @@
 name: quick-tldr
 description: Turns any long text (an email thread, article, document or meeting notes) into a three-line TL;DR. Use when the person says "tldr", "too long", "give me the gist" or "summarize this quickly".
 metadata:
+  title: Quick TL;DR
   version: 1.0.0
   owner: Emmett
   change: New skill: a three-line TL;DR of any long text.

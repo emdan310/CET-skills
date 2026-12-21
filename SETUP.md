@@ -12,9 +12,9 @@ Open Terminal on your computer and paste:
 git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh
 ```
 
-It checks your setup, installs the skills, and turns on the automatic sync. You'll see one line:
+It checks your setup, installs the skills, and turns on the automatic sync. You'll see:
 
-- **"You're connected and syncing"**: done. Start a new Claude Code conversation to use the skills.
+- **"You're connected and syncing"**, followed by every skill you now have and what it does: done. Start a new Claude Code conversation to use them.
 - **"It didn't work: …"**: the rest of the line says what to fix. Fix it and paste the same line again.
 
 From then on, skills update every Sunday by themselves (or when the computer next wakes), and a notification tells you when something new arrives. To get updates sooner, say "sync my skills" to Claude Code. To share a skill with the team, say "publish this skill".
@@ -26,7 +26,7 @@ Prefer daily updates? Run `~/.cet-skills/install.sh --daily`. To stop the automa
 Open **Claude Code on your computer** (the desktop app or the terminal, not a cloud session, which can't reach your computer) and paste:
 
 ```
-Set me up for CET skills: run  git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh  and reply with just its last line.
+Set me up for CET skills: run  git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh  and reply with one line saying whether it worked, then every skill now available as a bullet: the name in bold and its one-line summary.
 ```
 
 ## What you need first
@@ -60,6 +60,6 @@ python $HOME\.cet-skills\sync.py
 ## For Claude, when setting someone up
 
 - This must run on the person's own computer. If you're in a cloud session or a sandbox rather than on their computer, don't clone or install anything: reply in one line, "This needs to run on your computer: open Terminal and paste the line at the top of SETUP.md."
-- On their computer, run the one-line install above and reply with only its last line. Don't narrate the steps.
+- On their computer, run the one-line install above. Reply with one line saying it worked, then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. Don't narrate the steps.
 - If it says "It didn't work", repeat that line and stop. Don't try other ways to download or install the skills.
 - Don't edit skill files, and don't use `--force` unless the person asks.

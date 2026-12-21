@@ -165,6 +165,33 @@ def sync(repo_dir, target_dir, dry_run=False, force=False):
     return report
 
 
+def skill_summary(folder):
+    """Return (display name, first sentence of the description) for an installed skill."""
+    try:
+        head = (folder / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[0]
+    except OSError:
+        return folder.name, ""
+    fields = {}
+    for line in head.splitlines():
+        if ":" in line:
+            key, value = (s.strip() for s in line.split(":", 1))
+            fields.setdefault(key, value.strip("\"'"))
+    title = fields.get("title") or folder.name.replace("-", " ").capitalize()
+    description = fields.get("description", "")
+    first = description.split(". ")[0].rstrip(".")
+    return title, (first + ".") if first else ""
+
+
+def available_skills(target_dir):
+    """Every CET skill installed on this computer, as (name, summary), sorted by name."""
+    try:
+        managed = json.loads((target_dir / MANIFEST_NAME).read_text(encoding="utf-8")).get("skills", {})
+    except (OSError, ValueError):
+        return []
+    found = [skill_summary(target_dir / name) for name in managed if (target_dir / name / "SKILL.md").is_file()]
+    return sorted(found, key=lambda item: item[0].lower())
+
+
 def summary_line(report, dry_run=False):
     """One line saying what happened, for people and for Claude to repeat."""
     total = len(report["added"]) + len(report["updated"]) + len(report["unchanged"])
@@ -223,6 +250,11 @@ def main():
     print(summary_line(report, dry_run=args.dry_run))
     for item in report["skipped"]:
         print(f"  Needs a look: {item}")
+    if not args.dry_run:
+        bold, plain = ("\033[1m", "\033[0m") if sys.stdout.isatty() else ("", "")
+        print("Your CET skills:")
+        for title, summary in available_skills(target_dir):
+            print(f"  {bold}{title}{plain}: {summary}".rstrip(": "))
     if args.verbose:
         for key, label in labels:
             for item in report[key]:

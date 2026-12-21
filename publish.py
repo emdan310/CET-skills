@@ -185,6 +185,7 @@ def main():
             owner = args.owner or meta.get("owner") or (git_name(repo_dir).split() or [""])[0]
             if not owner:
                 raise RuntimeError("say who wrote the skill with --owner NAME")
+            meta.setdefault("title", name.replace("-", " ").capitalize())
             meta.update({"version": version, "owner": owner, "change": args.change})
             if "updated" in meta:
                 meta["updated"] = date.today().isoformat()
