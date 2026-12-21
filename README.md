@@ -46,13 +46,15 @@ You can also edit `skills/<name>/SKILL.md` here directly. The front matter needs
 
 ## Setting up a person
 
-One line in Terminal on their computer, once they've accepted the GitHub invitation:
+1. Invite them to this repository (Settings › Collaborators). They accept from the email.
+2. They install the GitHub CLI from https://cli.github.com.
+3. They paste this in Terminal, and approve the GitHub sign-in in their browser if asked:
 
 ```bash
-git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh
+(gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
 ```
 
-It checks git, Python and GitHub access, installs the skills, and schedules the sync on the computer itself (every Sunday at 10:00, or at next wake; `--daily` for every day). No Claude scheduled task is needed on a Mac or Linux. It ends with one line: "You're connected and syncing", or "It didn't work" and what to fix. Full guide, including Windows: [`SETUP.md`](SETUP.md).
+It signs them in to GitHub, installs the skills, and schedules the sync on the computer itself (every Sunday at 10:00, or at next wake; `--daily` for every day). It ends with "You're connected and syncing" and the list of skills, or "It didn't work" and what to fix. Full guide, including Windows: [`SETUP.md`](SETUP.md).
 
 ## Two-person test (Emmett and David)
 

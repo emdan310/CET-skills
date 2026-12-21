@@ -4,18 +4,20 @@ This gets CET's shared Claude skills onto your computer and keeps them up to dat
 
 Repository: https://github.com/emdan310/CET-skills
 
-## Steps: one line in Terminal
+## Steps
 
-Open Terminal on your computer and paste:
+1. **Accept the invitation** to the repository: it's in your email, or at https://github.com/notifications.
+2. **Install the GitHub CLI**: download it from https://cli.github.com and open the installer. Skip this if you already have it.
+3. **Paste this in Terminal** (Cmd+Space, type Terminal, press Enter):
 
-```bash
-git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh
-```
+   ```bash
+   (gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
+   ```
 
-It checks your setup, installs the skills, and turns on the automatic sync. You'll see:
+   If it asks, approve the sign-in in the browser window that opens. Then you'll see:
 
-- **"You're connected and syncing"**, followed by every skill you now have and what it does: done. Start a new Claude Code conversation to use them.
-- **"It didn't work: …"**: the rest of the line says what to fix. Fix it and paste the same line again.
+   - **"You're connected and syncing"**, followed by every skill you now have and what it does: done. Start a new Claude Code conversation to use them.
+   - **"It didn't work: …"**: the rest of the line says what to fix. Fix it and paste the same line again.
 
 From then on, skills update every Sunday by themselves (or when the computer next wakes), and a notification tells you when something new arrives. To get updates sooner, say "sync my skills" to Claude Code. To share a skill with the team, say "publish this skill".
 
@@ -26,14 +28,14 @@ Prefer daily updates? Run `~/.cet-skills/install.sh --daily`. To stop the automa
 Open **Claude Code on your computer** (the desktop app or the terminal, not a cloud session, which can't reach your computer) and paste:
 
 ```
-Set me up for CET skills: run  git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh  and reply with one line saying whether it worked, then every skill now available as a bullet: the name in bold and its one-line summary.
+Set me up for CET skills: run  (gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh  and reply with one line saying whether it worked, then every skill now available as a bullet: the name in bold and its one-line summary.
 ```
 
 ## What you need first
 
 - **A Mac or Linux computer.** On Windows, see "Windows" below.
-- **GitHub access:** accept the invitation to the repository (it's in your email, or at https://github.com/notifications), and be signed in to GitHub on this computer. If you aren't, the installer tells you. The simplest way to sign in is the GitHub CLI from https://cli.github.com: run `gh auth login`, then `gh auth setup-git`.
-- **git and Python 3.9 or newer.** Macs usually have them; if not, the installer tells you to run `xcode-select --install`.
+- **A GitHub account** that has been invited to the repository.
+- **git and Python 3.9 or newer.** Macs usually have them; if not, the setup line tells you to run `xcode-select --install`.
 
 ## Windows
 
@@ -51,7 +53,8 @@ python $HOME\.cet-skills\sync.py
 
 | What you see | What to do |
 | --- | --- |
-| "isn't signed in to GitHub" or "can't reach the CET skills repository" | Accept the GitHub invitation, then sign in: `gh auth login` and `gh auth setup-git`. |
+| "isn't signed in to GitHub" or "can't reach the CET skills repository" | Accept the GitHub invitation, then paste the setup line again. |
+| `gh: command not found` | Install the GitHub CLI from https://cli.github.com (step 2). |
 | `python3: command not found` | On Windows, use `python`. On a Mac, run `xcode-select --install` to get it. |
 | "Needs a look: … edited on this computer" | You changed a CET skill yourself, so the new version wasn't installed. To take the new version and drop your change, run `python3 ~/.cet-skills/sync.py --force`. |
 | "Needs a look: … your own skill with this name" | You have a personal skill with the same name. Rename yours if you want the CET one. |

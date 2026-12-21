@@ -3,9 +3,9 @@ name: skill-sync
 description: Syncs CET Sandbox's shared Claude skills with the CET-skills GitHub repository. Use when the person says "sync my skills", "skill sync", "update my skills", "get the latest CET skills", or asks to publish, push, share, add or update a skill for the CET team.
 metadata:
   title: Skill sync
-  version: 1.2.0
+  version: 1.2.1
   owner: Emmett
-  change: Replies in one line, then lists every skill available.
+  change: Setup signs in to GitHub as part of the one line.
 ---
 
 # Skill sync
@@ -32,7 +32,7 @@ After a publish, or when something didn't work, don't add the list.
 
 ## Sync
 
-If `~/.cet-skills` doesn't exist, the person isn't set up yet: run `git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh` and reply as described above.
+If `~/.cet-skills` doesn't exist, the person isn't set up yet: run `(gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh` and reply as described above.
 
 Otherwise run `python3 ~/.cet-skills/sync.py` and reply as described above. Only use `--force` if the person asks to replace skills they edited themselves.
 

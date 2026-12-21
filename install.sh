@@ -1,7 +1,7 @@
 #!/bin/bash
 # Set up CET skills on this computer, in one go.
 #
-#   git clone https://github.com/emdan310/CET-skills.git ~/.cet-skills && ~/.cet-skills/install.sh
+#   (gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
 #
 # It checks what's needed, installs the skills into ~/.claude/skills, and sets
 # this computer to sync them automatically every Sunday at 10:00 (or the next
@@ -56,8 +56,12 @@ PYTHON="$(command -v python3 || true)"
 [ -n "$PYTHON" ] || fail "Python 3 isn't installed. On a Mac, run: xcode-select --install   then run this again."
 "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' 2>/dev/null \
   || fail "Python 3.9 or newer is needed. You have $("$PYTHON" --version 2>&1)."
+# Let git use the GitHub CLI sign-in, so the automatic sync can reach the private repository.
+if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+  gh auth setup-git >/dev/null 2>&1 || true
+fi
 if ! GIT_TERMINAL_PROMPT=0 git ls-remote "$REPO_URL" HEAD >/dev/null 2>&1; then
-  fail "this computer can't reach the CET skills repository. Accept the GitHub invitation (https://github.com/notifications), sign in with  gh auth login  then  gh auth setup-git  (GitHub CLI: https://cli.github.com), and run this again."
+  fail "this computer can't reach the CET skills repository. Accept the GitHub invitation (https://github.com/notifications), then run this again. If it still fails, sign in with: gh auth login --web"
 fi
 
 # 2. The repository copy
