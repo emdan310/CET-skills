@@ -7,6 +7,9 @@ CET Sandbox's shared Claude skills. One folder per skill in `skills/`. Everyone 
 1. Someone adds or updates a skill here and pushes it to `main`.
 2. A check runs on GitHub: every skill needs a name, a description and a version, and nothing that looks like a password or key.
 3. Every Sunday, each person's computer runs `sync.py`, which pulls this repository, installs what changed, and shows a notification if anything did.
+4. The next time they start a Claude Code conversation, it opens with what's new and the full list of skills (`news.py`, a Claude Code start-of-conversation hook that the installer adds). Each update is announced once.
+
+`report.py` prints the same kind of update from the repository's history (`--days 7` by default), for a scheduled Claude task that posts weekly into one ongoing chat.
 
 `sync.py` only touches skills that came from here:
 
@@ -47,14 +50,10 @@ You can also edit `skills/<name>/SKILL.md` here directly. The front matter needs
 ## Setting up a person
 
 1. Invite them to this repository (Settings › Collaborators). They accept from the email.
-2. They install the GitHub CLI from https://cli.github.com.
-3. They paste this in Terminal, and approve the GitHub sign-in in their browser if asked:
+2. They open Claude Code on their computer and paste the prompt in step 3 of [`SETUP.md`](SETUP.md). Claude signs them in to GitHub (they approve a code in their browser the first time), installs the skills, and schedules the sync on the computer itself, every Sunday at 10:00 or at next wake.
+3. Claude replies "You're connected and syncing" with every skill they now have, or one line saying what to fix.
 
-```bash
-(gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
-```
-
-It signs them in to GitHub, installs the skills, and schedules the sync on the computer itself (every Sunday at 10:00, or at next wake; `--daily` for every day). It ends with "You're connected and syncing" and the list of skills, or "It didn't work" and what to fix. Full guide, including Windows: [`SETUP.md`](SETUP.md).
+`SETUP.md` also has a one-line Terminal version and the Windows steps.
 
 ## Two-person test (Emmett and David)
 

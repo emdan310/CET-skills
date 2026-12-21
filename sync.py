@@ -31,6 +31,7 @@ from pathlib import Path
 DEFAULT_REPO_URL = "https://github.com/emdan310/CET-skills.git"
 HOME = Path.home()
 MANIFEST_NAME = ".cet-skills.json"
+NEWS_NAME = "news.json"
 
 
 def run_git(args, cwd=None):
@@ -192,6 +193,27 @@ def available_skills(target_dir):
     return sorted(found, key=lambda item: item[0].lower())
 
 
+def record_news(repo_dir, report):
+    """Remember what changed so the next Claude Code conversation can announce it (see news.py)."""
+    names = {key: [item.split()[0].rstrip(":") for item in report[key]] for key in ("added", "updated")}
+    if not names["added"] and not names["updated"]:
+        return
+    path = repo_dir / NEWS_NAME
+    try:
+        news = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        news = {}
+    for key, items in names.items():
+        merged = news.get(key, [])
+        merged += [name for name in items if name not in merged]
+        news[key] = merged
+    news["updated"] = [name for name in news.get("updated", []) if name not in news.get("added", [])]
+    try:
+        path.write_text(json.dumps(news, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+
+
 def summary_line(report, dry_run=False):
     """One line saying what happened, for people and for Claude to repeat."""
     total = len(report["added"]) + len(report["updated"]) + len(report["unchanged"])
@@ -247,6 +269,8 @@ def main():
         sys.exit(1)
 
     labels = [("added", "Added"), ("updated", "Updated"), ("removed", "Removed")]
+    if not args.dry_run:
+        record_news(repo_dir, report)
     print(summary_line(report, dry_run=args.dry_run))
     for item in report["skipped"]:
         print(f"  Needs a look: {item}")

@@ -33,6 +33,7 @@ for arg in "$@"; do
 done
 
 OS="$(uname -s)"
+PYTHON="$(command -v python3 || true)"
 
 remove_schedule() {
   if [ "$OS" = "Darwin" ]; then
@@ -43,8 +44,37 @@ remove_schedule() {
   fi
 }
 
+# Claude Code hook that announces new and updated skills at the start of a conversation.
+set_hook() {
+  "$PYTHON" - "$1" "$PYTHON" "$REPO_DIR/news.py" <<'PY'
+import json, sys
+from pathlib import Path
+action, python, script = sys.argv[1], sys.argv[2], sys.argv[3]
+path = Path.home() / ".claude" / "settings.json"
+try:
+    settings = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+except ValueError:
+    sys.exit(0)  # leave a settings file we can't read alone
+if not isinstance(settings, dict):
+    sys.exit(0)
+hooks = settings.setdefault("hooks", {})
+groups = [g for g in hooks.get("SessionStart", []) if not any("cet-skills/news.py" in h.get("command", "") for h in g.get("hooks", []))]
+if action == "add":
+    groups.append({"hooks": [{"type": "command", "command": f'"{python}" "{script}"', "timeout": 10}]})
+if groups:
+    hooks["SessionStart"] = groups
+else:
+    hooks.pop("SessionStart", None)
+if not hooks:
+    settings.pop("hooks", None)
+path.parent.mkdir(parents=True, exist_ok=True)
+path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
+PY
+}
+
 if [ "$SCHEDULE" = "off" ]; then
   remove_schedule
+  set_hook remove 2>/dev/null || true
   say "Automatic CET skills sync is off. Your installed skills are unchanged."
   say "To sync by hand: python3 ~/.cet-skills/sync.py"
   exit 0
@@ -52,7 +82,6 @@ fi
 
 # 1. What's needed
 command -v git >/dev/null 2>&1 || fail "git isn't installed. On a Mac, run: xcode-select --install   then run this again."
-PYTHON="$(command -v python3 || true)"
 [ -n "$PYTHON" ] || fail "Python 3 isn't installed. On a Mac, run: xcode-select --install   then run this again."
 "$PYTHON" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' 2>/dev/null \
   || fail "Python 3.9 or newer is needed. You have $("$PYTHON" --version 2>&1)."
@@ -72,6 +101,7 @@ fi
 # 3. First sync
 PREFIX="Sync didn't work: "
 RESULT="$("$PYTHON" "$REPO_DIR/sync.py" --repo-url "$REPO_URL" 2>&1)" || fail "${RESULT#"$PREFIX"}"
+rm -f "$REPO_DIR/news.json"  # this setup's own reply already lists the skills
 
 # 4. Automatic sync
 remove_schedule
@@ -116,6 +146,7 @@ else
   fail "this computer has no scheduler this script knows. The skills are installed; sync by hand with: python3 ~/.cet-skills/sync.py"
 fi
 
+set_hook add 2>/dev/null || true
 if [ "$SCHEDULE" = "daily" ]; then WHEN_TEXT="every day"; else WHEN_TEXT="every Sunday"; fi
 say "You're connected and syncing: CET skills are installed and update $WHEN_TEXT. Start a new Claude Code conversation to use them."
 printf '%s\n' "$RESULT" | grep "Needs a look" || true

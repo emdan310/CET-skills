@@ -7,35 +7,44 @@ Repository: https://github.com/emdan310/CET-skills
 ## Steps
 
 1. **Accept the invitation** to the repository: it's in your email, or at https://github.com/notifications.
-2. **Install the GitHub CLI**: download it from https://cli.github.com and open the installer. Skip this if you already have it.
-3. **Paste this in Terminal** (Cmd+Space, type Terminal, press Enter):
+2. **Open Claude Code on your computer**, in the desktop app or the terminal. It has to run on your computer, not as a cloud session: a cloud session can't install anything on your computer.
+3. **Paste this** and send it:
 
-   ```bash
-   (gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
+   ```
+   Set me up for CET skills on this computer.
+   - If you're running in the cloud rather than on my computer, tell me that in one line and stop.
+   - If the gh command is missing, install it with brew install gh if Homebrew is here; otherwise tell me in one line to install the GitHub CLI from https://cli.github.com, and stop.
+   - If gh auth status says I'm not signed in, run gh auth login --web -h github.com -p https in the background, show me the one-time code and the link from its output, and wait for it to finish.
+   - Then run: ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
+   - Reply with "You're connected and syncing", then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. If it printed "It didn't work", reply with only that line. Nothing else.
    ```
 
-   If it asks, approve the sign-in in the browser window that opens. Then you'll see:
+4. **If Claude shows you a code**, open the link it gives, paste the code, and approve. This only happens the first time.
 
-   - **"You're connected and syncing"**, followed by every skill you now have and what it does: done. Start a new Claude Code conversation to use them.
-   - **"It didn't work: …"**: the rest of the line says what to fix. Fix it and paste the same line again.
+You'll get back:
 
-From then on, skills update every Sunday by themselves (or when the computer next wakes), and a notification tells you when something new arrives. To get updates sooner, say "sync my skills" to Claude Code. To share a skill with the team, say "publish this skill".
+> You're connected and syncing.
+> - **Meeting recap**: Turns raw meeting notes or a transcript into a short recap with decisions, action items and open questions.
+> - **Quick TL;DR**: Turns any long text into a three-line TL;DR.
+> - …and every other skill you now have.
 
-Prefer daily updates? Run `~/.cet-skills/install.sh --daily`. To stop the automatic sync, run `~/.cet-skills/install.sh --uninstall`.
+From then on, skills update every Sunday by themselves (or when the computer next wakes). A notification tells you when something new arrives, and your next Claude Code conversation opens with what's new and the full list of skills. To get updates sooner, say "sync my skills" in Claude Code. To share a skill with the team, say "publish this skill".
 
-## Or let Claude Code do it
+Prefer daily updates? Say "switch my CET skills sync to daily" in Claude Code (it runs `~/.cet-skills/install.sh --daily`).
 
-Open **Claude Code on your computer** (the desktop app or the terminal, not a cloud session, which can't reach your computer) and paste:
+## Without Claude Code
 
-```
-Set me up for CET skills: run  (gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh  and reply with one line saying whether it worked, then every skill now available as a bullet: the name in bold and its one-line summary.
+Paste this in Terminal instead. It does the same, with one line of result:
+
+```bash
+(gh auth status >/dev/null 2>&1 || gh auth login --web -h github.com -p https) && ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
 ```
 
 ## What you need first
 
 - **A Mac or Linux computer.** On Windows, see "Windows" below.
 - **A GitHub account** that has been invited to the repository.
-- **git and Python 3.9 or newer.** Macs usually have them; if not, the setup line tells you to run `xcode-select --install`.
+- **git and Python 3.9 or newer.** Macs usually have them; if not, setup tells you to run `xcode-select --install`.
 
 ## Windows
 
@@ -54,7 +63,7 @@ python $HOME\.cet-skills\sync.py
 | What you see | What to do |
 | --- | --- |
 | "isn't signed in to GitHub" or "can't reach the CET skills repository" | Accept the GitHub invitation, then paste the setup line again. |
-| `gh: command not found` | Install the GitHub CLI from https://cli.github.com (step 2). |
+| `gh: command not found` | Install the GitHub CLI from https://cli.github.com, then try again. |
 | `python3: command not found` | On Windows, use `python`. On a Mac, run `xcode-select --install` to get it. |
 | "Needs a look: … edited on this computer" | You changed a CET skill yourself, so the new version wasn't installed. To take the new version and drop your change, run `python3 ~/.cet-skills/sync.py --force`. |
 | "Needs a look: … your own skill with this name" | You have a personal skill with the same name. Rename yours if you want the CET one. |
@@ -62,7 +71,7 @@ python $HOME\.cet-skills\sync.py
 
 ## For Claude, when setting someone up
 
-- This must run on the person's own computer. If you're in a cloud session or a sandbox rather than on their computer, don't clone or install anything: reply in one line, "This needs to run on your computer: open Terminal and paste the line at the top of SETUP.md."
-- On their computer, run the one-line install above. Reply with one line saying it worked, then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. Don't narrate the steps.
-- If it says "It didn't work", repeat that line and stop. Don't try other ways to download or install the skills.
+- This must run on the person's own computer. In a cloud session or a sandbox, don't clone or install anything: reply in one line, "This needs Claude Code running on your computer, not a cloud session."
+- Follow the prompt in step 3 above. For GitHub sign-in, run `gh auth login --web -h github.com -p https` in the background, give the person the one-time code and link, and wait for it to finish.
+- Reply only with "You're connected and syncing" and every skill from the "Your CET skills" lines as a bullet, the name in bold and its summary. If setup printed "It didn't work", reply with only that line and stop. Don't narrate the steps or try other ways to install the skills.
 - Don't edit skill files, and don't use `--force` unless the person asks.
