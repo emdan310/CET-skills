@@ -16,6 +16,38 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+
+
+def describe(weekday, hour, minute):
+    """'every Sunday at 10:00' or 'every day at 10:00' (weekday None means every day)."""
+    day = "every day" if weekday is None else "every " + DAYS[int(weekday) % 7]
+    return f"{day} at {int(hour):02d}:{int(minute):02d}"
+
+
+def schedule_line(home):
+    """When the automatic sync runs on this computer, as a sentence, or "" if it can't be read.
+
+    Reads what install.sh set up: the LaunchAgent on a Mac, the tagged crontab line on Linux.
+    """
+    try:
+        plist = home / "Library" / "LaunchAgents" / "com.cetsandbox.skills-sync.plist"
+        if plist.exists():
+            import plistlib
+
+            when = plistlib.loads(plist.read_bytes()).get("StartCalendarInterval", {})
+            text = describe(when.get("Weekday"), when.get("Hour", 10), when.get("Minute", 0))
+        else:
+            import subprocess
+
+            crontab = subprocess.run(["crontab", "-l"], capture_output=True, text=True, timeout=3).stdout
+            line = next(l for l in crontab.splitlines() if "# cet-skills-sync" in l)
+            minute, hour, _, _, weekday = line.split()[:5]
+            text = describe(None if weekday == "*" else weekday, hour, minute)
+        return f"Your skills update automatically {text}."
+    except Exception:
+        return ""
+
 
 def main():
     try:
@@ -43,10 +75,11 @@ def main():
         headline = "CET skills synced: " + "; ".join(parts) + "."
         skills = sync.available_skills(target)
         listing = "\n".join(f"- **{title}**: {summary}".rstrip(": ") for title, summary in skills)
+        opening = " ".join(filter(None, [headline, schedule_line(sync.HOME)]))
         context = (
             "The CET skills on this computer were just updated by the background sync. "
             "Open your reply with exactly these lines, then a blank line, then answer the person as normal:\n\n"
-            f"{headline}\n\nYour CET skills:\n{listing}"
+            f"{opening}\n\n### Your available CET skills\n\n{listing}"
         )
         print(json.dumps({
             "systemMessage": headline,
