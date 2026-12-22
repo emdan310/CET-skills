@@ -16,14 +16,17 @@ Repository: https://github.com/emdan310/CET-skills
    - If the gh command is missing, install it with brew install gh if Homebrew is here; otherwise tell me in one line to install the GitHub CLI from https://cli.github.com, and stop.
    - If gh auth status says I'm not signed in, run gh auth login --web -h github.com -p https in the background, show me the one-time code and the link from its output, and wait for it to finish.
    - Then run: ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
-   - Reply with "You're connected and syncing", then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. If it printed "It didn't work", reply with only that line. Nothing else.
+   - Reply with "You're connected and syncing. Your skills update automatically every Sunday at 10:00.", then the heading "### Your available CET skills", then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. If it printed "It didn't work", reply with only that line. Nothing else.
    ```
 
 4. **If Claude shows you a code**, open the link it gives, paste the code, and approve. This only happens the first time.
 
 You'll get back:
 
-> You're connected and syncing.
+> You're connected and syncing. Your skills update automatically every Sunday at 10:00.
+>
+> ### Your available CET skills
+>
 > - **Meeting recap**: Turns raw meeting notes or a transcript into a short recap with decisions, action items and open questions.
 > - **Quick TL;DR**: Turns any long text into a three-line TL;DR.
 > - …and every other skill you now have.
@@ -77,5 +80,5 @@ python $HOME\.cet-skills\sync.py
 
 - This must run on the person's own computer. In a cloud session or a sandbox, don't clone or install anything: reply in one line, "This needs Claude Code running on your computer, not a cloud session."
 - Follow the prompt in step 3 above. For GitHub sign-in, run `gh auth login --web -h github.com -p https` in the background, give the person the one-time code and link, and wait for it to finish.
-- Reply only with "You're connected and syncing" and every skill from the "Your CET skills" lines as a bullet, the name in bold and its summary. If setup printed "It didn't work", reply with only that line and stop. Don't narrate the steps or try other ways to install the skills.
+- Reply only with "You're connected and syncing. Your skills update automatically every Sunday at 10:00." (say "every day" instead if setup printed that), then the heading "### Your available CET skills", then every skill from the "Your CET skills" lines as a bullet, the name in bold and its summary. If setup printed "It didn't work", reply with only that line and stop. Don't narrate the steps or try other ways to install the skills.
 - Don't edit skill files, and don't use `--force` unless the person asks.
