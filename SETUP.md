@@ -28,7 +28,11 @@ You'll get back:
 > - **Quick TL;DR**: Turns any long text into a three-line TL;DR.
 > - …and every other skill you now have.
 
-From then on, skills update every Sunday by themselves (or when the computer next wakes). A notification tells you when something new arrives, and your next Claude Code conversation opens with what's new and the full list of skills. To get updates sooner, say "sync my skills" in Claude Code. To share a skill with the team, say "publish this skill".
+## After setup
+
+- **Every Sunday**, your computer pulls new and updated skills by itself (or when it next wakes). A Mac notification says what arrived.
+- **In your chat**: whatever Claude Code chat you're in, new or ongoing, Claude's next reply starts with what's new and the full list of skills, names in bold with a one-line summary. Each update is shown once.
+- **Any time**: say "sync my skills" to get updates right away, or "publish this skill" to share one with the team.
 
 Prefer daily updates? Say "switch my CET skills sync to daily" in Claude Code (it runs `~/.cet-skills/install.sh --daily`).
 

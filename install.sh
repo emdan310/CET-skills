@@ -44,7 +44,7 @@ remove_schedule() {
   fi
 }
 
-# Claude Code hook that announces new and updated skills at the start of a conversation.
+# Claude Code hooks that announce new and updated skills in whatever chat is open (see news.py).
 set_hook() {
   "$PYTHON" - "$1" "$PYTHON" "$REPO_DIR/news.py" <<'PY'
 import json, sys
@@ -58,13 +58,14 @@ except ValueError:
 if not isinstance(settings, dict):
     sys.exit(0)
 hooks = settings.setdefault("hooks", {})
-groups = [g for g in hooks.get("SessionStart", []) if not any("cet-skills/news.py" in h.get("command", "") for h in g.get("hooks", []))]
-if action == "add":
-    groups.append({"hooks": [{"type": "command", "command": f'"{python}" "{script}"', "timeout": 10}]})
-if groups:
-    hooks["SessionStart"] = groups
-else:
-    hooks.pop("SessionStart", None)
+for event in ("SessionStart", "UserPromptSubmit"):
+    groups = [g for g in hooks.get(event, []) if not any("cet-skills/news.py" in h.get("command", "") for h in g.get("hooks", []))]
+    if action == "add":
+        groups.append({"hooks": [{"type": "command", "command": f'"{python}" "{script}"', "timeout": 10}]})
+    if groups:
+        hooks[event] = groups
+    else:
+        hooks.pop(event, None)
 if not hooks:
     settings.pop("hooks", None)
 path.parent.mkdir(parents=True, exist_ok=True)

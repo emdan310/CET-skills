@@ -7,7 +7,7 @@ CET Sandbox's shared Claude skills. One folder per skill in `skills/`. Everyone 
 1. Someone adds or updates a skill here and pushes it to `main`.
 2. A check runs on GitHub: every skill needs a name, a description and a version, and nothing that looks like a password or key.
 3. Every Sunday, each person's computer runs `sync.py`, which pulls this repository, installs what changed, and shows a notification if anything did.
-4. The next time they start a Claude Code conversation, it opens with what's new and the full list of skills (`news.py`, a Claude Code start-of-conversation hook that the installer adds). Each update is announced once.
+4. In whatever Claude Code chat they have open, new or ongoing, Claude's next reply starts with what's new and the full list of skills (`news.py`, a Claude Code hook that the installer adds for new conversations and for each message). Each update is announced once.
 
 `report.py` prints the same kind of update from the repository's history (`--days 7` by default), for a scheduled Claude task that posts weekly into one ongoing chat.
 

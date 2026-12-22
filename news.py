@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Tell Claude Code about new and updated CET skills at the start of a conversation.
+"""Tell Claude Code about new and updated CET skills, in whatever chat the person is in.
 
-install.sh registers this as a SessionStart hook in ~/.claude/settings.json.
+install.sh registers this as a Claude Code hook in ~/.claude/settings.json, for
+two moments: when a conversation starts, and each time the person sends a
+message. So an ongoing chat gets the news too, at the next message after a sync.
 When the last sync added or updated skills that haven't been announced yet, it
-shows a one-line notice in the conversation and asks Claude to open its first
-reply with what's new and the full list of skills. Each update is announced once.
-It never fails a session: any problem just means no notice.
+shows a one-line notice and asks Claude to open its reply with what's new and the
+full list of skills. Each update is announced once, in one chat. It never blocks
+anything: any problem just means no notice.
 """
 import json
 import sys
@@ -17,6 +19,12 @@ sys.path.insert(0, str(HERE))
 
 def main():
     try:
+        try:
+            event = json.loads(sys.stdin.read() or "{}").get("hook_event_name") or "SessionStart"
+        except ValueError:
+            event = "SessionStart"
+        if event not in ("SessionStart", "UserPromptSubmit"):
+            return
         import sync
 
         news_path = HERE / sync.NEWS_NAME
@@ -36,13 +44,13 @@ def main():
         skills = sync.available_skills(target)
         listing = "\n".join(f"- **{title}**: {summary}".rstrip(": ") for title, summary in skills)
         context = (
-            "The CET skills on this computer were updated since the person's last conversation. "
-            "Open your first reply with exactly these lines, before anything else, then answer as normal:\n\n"
+            "The CET skills on this computer were just updated by the background sync. "
+            "Open your reply with exactly these lines, then a blank line, then answer the person as normal:\n\n"
             f"{headline}\n\nYour CET skills:\n{listing}"
         )
         print(json.dumps({
             "systemMessage": headline,
-            "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": context},
+            "hookSpecificOutput": {"hookEventName": event, "additionalContext": context},
         }))
         news_path.unlink()
     except Exception:
