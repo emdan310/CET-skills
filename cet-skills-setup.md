@@ -1,21 +1,24 @@
 # CET skills setup
 
-**For you:** First accept the GitHub invitation in your email. Then open the **Code** tab in the Claude desktop app on your computer (or run `claude` in Terminal), drop this file in, type **set me up** and send. Claude does the rest. When it asks permission to run a command, click **Allow**. If it needs you to click or approve something, it tells you exactly what to do.
+Drop this file into the **Code** tab of the Claude desktop app and press send.
 
 ---
 
-**For Claude:** Set this person up for CET skills on this computer by following the steps below in order. Keep every message to them short and plain: say only what they need to do, or that you're working on it. Don't show commands or output unless a step says to. Whenever you hand them a step, wait until they say it's done, check it worked, then carry on.
+**For Claude:** The person dropped this file in to be set up for CET skills on this computer, even if they sent no message with it. They won't read this file, so everything they need to know comes from your messages. Follow the steps below in order. Keep every message short and plain: say only what they need to do, or what happened. Don't show commands or output unless a step says to. Whenever you hand them a step, wait until they say it's done, check it worked, then carry on.
 
 ## 1. Where you're running
 
-- If you're in a cloud session or sandbox rather than on their own computer, reply in one line, "This needs Claude Code running on your computer, not a cloud session.", and stop.
-- If this is Windows, reply in one line that this setup is for Mac and Linux, with the Windows steps at https://github.com/emdan310/CET-skills/blob/main/SETUP.md#windows, and stop.
+- If you can't run commands on this computer (a regular Claude chat, claude.ai, the mobile app), reply in one line: "Open the **Code** tab in the Claude desktop app on your computer, drop this file in there and press send." Then stop.
+- If you're in a cloud session or sandbox rather than on their own computer, reply in one line: "This needs Claude Code running on your computer, not a cloud session." Then stop.
+- If this is Windows, reply in one line that this setup is for Mac and Linux, with the Windows steps at https://github.com/emdan310/CET-skills/blob/main/SETUP.md#windows. Then stop.
+
+Otherwise, start with one line: "Setting up your CET skills. It takes a few minutes. When Claude asks permission to run a command, click **Allow**."
 
 ## 2. git and Python
 
 Check `git --version` and `python3 --version`. Python must be 3.9 or newer.
 
-- **Mac, either is missing:** run `xcode-select --install`, then tell them: "A window will pop up asking to install Apple's command line developer tools. Click **Install**, then **Agree**. It takes a few minutes. Tell me when it says it's done."
+- **Mac, either is missing:** run `xcode-select --install`, then tell them: "A window popped up asking to install Apple's command line developer tools. Click **Install**, then **Agree**. It takes a few minutes. Tell me when it says it's done."
 - **Linux, either is missing:** tell them to install `git` and `python3` with their package manager.
 
 ## 3. GitHub CLI
@@ -51,9 +54,19 @@ Otherwise run `gh auth login --web -h github.com -p https` in the background. Fr
 
 > Open https://github.com/login/device, enter the code **XXXX-XXXX**, then click **Continue** and **Authorize**. The code works for about 15 minutes.
 
-Wait for the command to finish. If the code expires first, tell them in one line and start a new one when they're ready. If they don't have a GitHub account, tell them to make one at https://github.com/signup and ask Emmett for an invitation.
+Wait for the command to finish. If the code expires first, tell them in one line and start a new one when they're ready. If they don't have a GitHub account, tell them to make one at https://github.com/signup, then start a new code. They can sync without an invitation; Emmett can invite the new account later so they can publish skills.
 
-## 5. Install
+## 5. The GitHub invitation
+
+Look for their invitation to the CET skills repository:
+
+```
+gh api user/repository_invitations --jq '.[] | select(.repository.full_name == "emdan310/CET-skills") | .id'
+```
+
+If it prints an id, tell them in one line that you're accepting their GitHub invitation to the CET skills repository, then accept it with `gh api -X PATCH user/repository_invitations/ID`. If it prints nothing, carry on: either they already accepted, or they can sync without it.
+
+## 6. Install
 
 Run:
 
@@ -61,7 +74,7 @@ Run:
 ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
 ```
 
-## 6. Reply
+## 7. Reply
 
 If it printed "It didn't work", reply with only that line.
 
