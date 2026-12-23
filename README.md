@@ -50,8 +50,8 @@ You can also edit `skills/<name>/SKILL.md` here directly. The front matter needs
 ## Setting up a person
 
 1. Invite them to this repository (Settings › Collaborators). They accept from the email.
-2. They open Claude Code on their computer and paste the prompt in step 3 of [`SETUP.md`](SETUP.md). Claude signs them in to GitHub (they approve a code in their browser the first time), installs the skills, and schedules the sync on the computer itself, every Sunday at 10:00 or at next wake.
-3. Claude replies "You're connected and syncing" with every skill they now have, or one line saying what to fix.
+2. Send them [`cet-skills-setup.md`](cet-skills-setup.md). They drop it into Claude Code on their computer and type "set me up". Claude walks them through anything missing (the GitHub CLI, Apple's developer tools), signs them in to GitHub (they approve a code in their browser the first time), installs the skills, and schedules the sync on the computer itself, every Sunday at 10:00 or at next wake.
+3. Claude replies "You're connected and syncing" with when the skills update and every skill they now have, or one line saying what to fix.
 
 `SETUP.md` also has a one-line Terminal version and the Windows steps.
 

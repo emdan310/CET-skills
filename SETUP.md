@@ -7,19 +7,10 @@ Repository: https://github.com/emdan310/CET-skills
 ## Steps
 
 1. **Accept the invitation** to the repository: it's in your email, or at https://github.com/notifications.
-2. **Open Claude Code on your computer**, in the desktop app or the terminal. It has to run on your computer, not as a cloud session: a cloud session can't install anything on your computer.
-3. **Paste this** and send it:
-
-   ```
-   Set me up for CET skills on this computer.
-   - If you're running in the cloud rather than on my computer, tell me that in one line and stop.
-   - If the gh command is missing, install it with brew install gh if Homebrew is here; otherwise tell me in one line to install the GitHub CLI from https://cli.github.com, and stop.
-   - If gh auth status says I'm not signed in, run gh auth login --web -h github.com -p https in the background, show me the one-time code and the link from its output, and wait for it to finish.
-   - Then run: ([ -d ~/.cet-skills ] || gh repo clone emdan310/CET-skills ~/.cet-skills) && ~/.cet-skills/install.sh
-   - Reply with "You're connected and syncing. Your skills update automatically every Sunday at 10:00.", then the heading "### Your available CET skills", then every skill from the "Your CET skills" lines as a bullet: the name in bold, then its summary. If it printed "It didn't work", reply with only that line. Nothing else.
-   ```
-
-4. **If Claude shows you a code**, open the link it gives, paste the code, and approve. This only happens the first time.
+2. **Get the setup file**, [`cet-skills-setup.md`](cet-skills-setup.md): whoever invited you can send it, or open it here and click the download button above the file.
+3. **Open Claude Code on your computer**: the **Code** tab in the Claude desktop app, or `claude` in Terminal. It has to run on your computer, not as a cloud session: a cloud session can't install anything on your computer.
+4. **Drop the file in, type "set me up" and send.** When Claude asks permission to run a command, click **Allow**. If anything is missing, such as the GitHub CLI or Apple's developer tools, Claude tells you exactly what to click.
+5. **If Claude shows you a code**, open the link it gives, enter the code, and approve. This only happens the first time.
 
 You'll get back:
 
@@ -79,6 +70,6 @@ python $HOME\.cet-skills\sync.py
 ## For Claude, when setting someone up
 
 - This must run on the person's own computer. In a cloud session or a sandbox, don't clone or install anything: reply in one line, "This needs Claude Code running on your computer, not a cloud session."
-- Follow the prompt in step 3 above. For GitHub sign-in, run `gh auth login --web -h github.com -p https` in the background, give the person the one-time code and link, and wait for it to finish.
+- Follow the steps in [`cet-skills-setup.md`](cet-skills-setup.md). For GitHub sign-in, run `gh auth login --web -h github.com -p https` in the background, give the person the one-time code and link, and wait for it to finish.
 - Reply only with "You're connected and syncing. Your skills update automatically every Sunday at 10:00." (say "every day" instead if setup printed that), then the heading "### Your available CET skills", then every skill from the "Your CET skills" lines as a bullet, the name in bold and its summary. If setup printed "It didn't work", reply with only that line and stop. Don't narrate the steps or try other ways to install the skills.
 - Don't edit skill files, and don't use `--force` unless the person asks.
