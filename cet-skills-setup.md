@@ -4,7 +4,7 @@ Drop this file into the **Code** tab of the Claude desktop app and press send.
 
 ---
 
-**For Claude:** Dropping this file in means the person wants CET skills set up on this computer, even with no message. They won't read this file. Do every step you can yourself. When they must do something, send only the short message given here, wait for them to say it's done, check it worked, then carry on. Don't show commands or output.
+**For Claude:** Dropping this file in means the person wants CET skills set up on this computer, even with no message. They won't read this file. Do every step you can yourself. When they must do something, send only the short message given here, wait for them to say it's done, check it worked, then carry on. Don't show commands or output. If a step still fails after that, stop and use the failure reply in step 7.
 
 ## 1. Check where you are
 
@@ -67,7 +67,18 @@ If it prints an id, accept it with `gh api -X PATCH user/repository_invitations/
 
 ## 7. Reply
 
-If it printed "It didn't work", reply with only that line.
+If it printed "It didn't work", don't try other ways to install. Reply with only this, the first line in plain words:
+
+```
+Setup didn't finish: <what went wrong, in plain words>.
+Send this message to Emmett.
+
+Details: <the "It didn't work" line, exactly as printed>
+```
+
+For example:
+- Can't reach the repository: "Setup didn't finish: GitHub wouldn't let this computer get the CET skills."
+- Couldn't turn on the automatic sync: "Setup didn't finish: your skills are installed, but weekly updates couldn't be turned on."
 
 Otherwise reply with exactly this and nothing else, with one bullet for every skill in its "Your CET skills" lines:
 
