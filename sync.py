@@ -261,6 +261,9 @@ def main():
         report = sync(repo_dir, target_dir, dry_run=args.dry_run, force=args.force)
     except (RuntimeError, OSError) as error:
         hint = f"Sync didn't work: {str(error).splitlines()[-1]}"
+        offline = ("Could not resolve host", "unable to access", "Could not read from remote", "does not appear to be a git repository")
+        if any(text in str(error) for text in offline):
+            hint = "Sync didn't work: couldn't reach the CET skills repository. Check the internet connection, then try again."
         if "Authentication" in str(error) or "could not read Username" in str(error) or "not found" in str(error):
             hint = "Sync didn't work: this computer isn't signed in to GitHub. Run gh auth login, then try again."
         print(hint)

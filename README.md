@@ -5,8 +5,8 @@ CET Sandbox's shared Claude skills. One folder per skill in `skills/`. Everyone 
 ## How it works
 
 1. Someone adds or updates a skill here and pushes it to `main`.
-2. A check runs on GitHub: every skill needs a name, a description and a version, and nothing that looks like a password or key.
-3. Every Sunday, each person's computer runs `sync.py`, which pulls this repository, installs what changed, and shows a notification if anything did.
+2. A check runs on GitHub: every skill needs a name, a description and a version, and nothing that looks like a password or key. It also checks that the scripts still run, since they run on everyone's computer.
+3. Every Sunday, each person's computer pulls this repository with git, then runs `sync.py`, which installs what changed and shows a notification if anything did. Pulling first means that if a broken `sync.py` is ever pushed, the fix pushed after it still arrives at the next run.
 4. In whatever Claude Code chat they have open, new or ongoing, Claude's next reply starts with what's new and the full list of skills (`news.py`, a Claude Code hook that the installer adds for new conversations and for each message). Each update is announced once.
 
 `report.py` prints the same kind of update from the repository's history (`--days 7` by default), for a scheduled Claude task that posts weekly into one ongoing chat.
@@ -24,14 +24,15 @@ CET Sandbox's shared Claude skills. One folder per skill in `skills/`. Everyone 
 
 Skills are installed into `~/.claude/skills`, where Claude Code reads personal skills.
 
-## Syncing and publishing: one phrase each
+## Syncing, publishing and rolling back: one phrase each
 
 Once a person is set up, the `skill-sync` skill is installed in their Claude, so in Claude Code they can just say:
 
 - **"Sync my skills"** to get every new and updated skill now, instead of waiting for Sunday.
 - **"Publish this skill"** (or "push my sponsor outreach skill to the team") to share a new skill or an update. Claude asks for one sentence on what changed, shows what it will do, then publishes. Publishing needs write access to this repository.
+- **"Roll back quick-tldr"** (or "the new meeting recap is broken, undo it") to go back to the previous version for the whole team. Needs write access too.
 
-Behind those phrases are two scripts, which also work on their own:
+Behind those phrases are three scripts, which also work on their own:
 
 ```bash
 python3 ~/.cet-skills/sync.py
@@ -42,6 +43,14 @@ python3 ~/.cet-skills/publish.py SKILL --change "What changed, in one sentence."
 ```
 
 `SKILL` can be a skill folder, a `.zip` downloaded from Claude, or the name of a skill in `~/.claude/skills`. The publish script sets the version (1.0.0 for a new skill, the next number for an update; `--minor` for a bigger change), records the owner and the change, runs the same check GitHub runs, pushes, and updates the publisher's own copy. If nothing in the skill changed, it publishes nothing.
+
+```bash
+python3 ~/.cet-skills/rollback.py SKILL            # back to the version before the current one
+python3 ~/.cet-skills/rollback.py SKILL --list     # see the published versions
+python3 ~/.cet-skills/rollback.py SKILL --to 1.0.0
+```
+
+A rollback never rewrites history: it publishes the earlier version's files again as the next version number, through the publish script, so the same check runs and everyone's next sync installs it. It also restores a skill that was removed.
 
 ## Editing skills by hand
 
@@ -68,3 +77,4 @@ You can also edit `skills/<name>/SKILL.md` here directly. The front matter needs
 - Skills land where Claude Code reads them. Claude in the browser doesn't read files on the computer, so it won't see these skills; there, a skill can only be uploaded by hand under Customize › Skills.
 - Whether Cowork and the rest of the desktop app read `~/.claude/skills` hasn't been confirmed yet. Check it during the two-person test.
 - Updates arrive weekly. To get one sooner, run `python3 ~/.cet-skills/sync.py` any time.
+- The weekly job's settings live on each computer, written by `install.sh`. A computer set up before 23 December 2026 has the older job, which doesn't pull before syncing, until `~/.cet-skills/install.sh` runs again on it. Running it again is safe.

@@ -106,8 +106,13 @@ rm -f "$REPO_DIR/news.json"  # this setup's own reply already lists the skills
 
 # 4. Automatic sync
 remove_schedule
+# The scheduled job brings the repository copy up to date with git first, then runs
+# sync.py on it. So if a broken sync.py is ever pushed, a fix pushed after it still
+# arrives at the next run. If git can't fetch, sync.py runs as usual and reports why.
+JOB="if git -C \"$REPO_DIR\" fetch -q --depth 1 origin HEAD && git -C \"$REPO_DIR\" reset -q --hard FETCH_HEAD; then exec \"$PYTHON\" \"$REPO_DIR/sync.py\" --no-pull --notify; else exec \"$PYTHON\" \"$REPO_DIR/sync.py\" --notify; fi"
 if [ "$OS" = "Darwin" ]; then
   mkdir -p "$HOME/Library/LaunchAgents"
+  JOB_XML="$(printf '%s' "$JOB" | sed 's/&/\&amp;/g')"
   if [ "$SCHEDULE" = "daily" ]; then
     WHEN="<dict><key>Hour</key><integer>10</integer><key>Minute</key><integer>0</integer></dict>"
   else
@@ -121,9 +126,9 @@ if [ "$OS" = "Darwin" ]; then
   <key>Label</key><string>$LABEL</string>
   <key>ProgramArguments</key>
   <array>
-    <string>$PYTHON</string>
-    <string>$REPO_DIR/sync.py</string>
-    <string>--notify</string>
+    <string>/bin/sh</string>
+    <string>-c</string>
+    <string>$JOB_XML</string>
   </array>
   <key>StartCalendarInterval</key>$WHEN
   <key>EnvironmentVariables</key>
@@ -141,7 +146,7 @@ PLIST
 elif command -v crontab >/dev/null 2>&1; then
   if [ "$SCHEDULE" = "daily" ]; then CRON_WHEN="0 10 * * *"; else CRON_WHEN="0 10 * * 0"; fi
   (crontab -l 2>/dev/null | grep -v "$CRON_TAG"; \
-   echo "$CRON_WHEN GIT_TERMINAL_PROMPT=0 \"$PYTHON\" \"$REPO_DIR/sync.py\" --notify >> \"$LOG\" 2>&1 $CRON_TAG") | crontab - \
+   echo "$CRON_WHEN export GIT_TERMINAL_PROMPT=0; { $JOB; } >> \"$LOG\" 2>&1 $CRON_TAG") | crontab - \
     || fail "couldn't turn on the automatic sync. The skills are installed; sync by hand with: python3 ~/.cet-skills/sync.py"
 else
   fail "this computer has no scheduler this script knows. The skills are installed; sync by hand with: python3 ~/.cet-skills/sync.py"

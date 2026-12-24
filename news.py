@@ -75,7 +75,8 @@ def main():
         headline = "CET skills synced: " + "; ".join(parts) + "."
         skills = sync.available_skills(target)
         listing = "\n".join(f"- **{title}**: {summary}".rstrip(": ") for title, summary in skills)
-        opening = " ".join(filter(None, [headline, schedule_line(sync.HOME)]))
+        signposted = "**CET skills synced:** " + "; ".join(parts) + "."
+        opening = " ".join(filter(None, [signposted, schedule_line(sync.HOME)]))
         context = (
             "The CET skills on this computer were just updated by the background sync. "
             "Open your reply with exactly these lines, then a blank line, then answer the person as normal:\n\n"
