@@ -15,4 +15,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 check.py
+      - name: Skills
+        run: python3 check.py
+      # The scripts run on everyone's computer, so a broken one is caught here first.
+      - name: Scripts compile
+        run: python3 -m py_compile sync.py publish.py rollback.py news.py report.py check.py
+      - name: Installer syntax
+        run: bash -n install.sh
+      - name: Sync installs every skill
+        run: python3 sync.py --no-pull --repo-dir . --target "$RUNNER_TEMP/skills"
+      - name: Chat notice runs
+        run: echo '{"hook_event_name":"SessionStart"}' | python3 news.py
+      - name: Rollback runs
+        run: python3 rollback.py --help
