@@ -1,14 +1,14 @@
 # CET skills setup
 
-Drop this file into the **Code** tab of the Claude desktop app and press send.
+On your computer, open the Claude desktop app, go to the **Code** tab, drop this file in, type **set me up** and press send.
 
 ---
 
-**For Claude:** Dropping this file in means the person wants CET skills set up on this computer, even with no message. They won't read this file. Do every step you can yourself. When they must do something, send only the short message given here, wait for them to say it's done, check it worked, then carry on. Don't show commands or output. If a step still fails after that, stop and use the failure reply in step 7.
+**For Claude:** The person sent this file, usually with "set me up", to get CET skills set up on this computer. They won't read this file. Do every step you can yourself. When they must do something, send only the short message given here, wait for them to say it's done, check it worked, then carry on. Don't show commands or output. If a step still fails after that, stop and use the failure reply in step 7.
 
 ## 1. Check where you are
 
-- **Can't run commands here** (a regular chat, claude.ai, the phone app): say "Open the **Code** tab in the Claude desktop app and drop this file in there." Stop.
+- **Can't run commands here** (a regular chat, claude.ai, the phone app): say "This only works on a computer. Open the Claude desktop app, go to the **Code** tab, drop this file in and type **set me up**." Stop.
 - **Cloud session or sandbox:** say "This needs the Claude desktop app on your own computer, not a cloud session." Stop.
 - **Windows:** say "This setup is for Mac. For Windows, follow https://github.com/emdan310/CET-skills/blob/main/SETUP.md#windows" Stop.
 

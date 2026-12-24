@@ -7,7 +7,7 @@ Repository: https://github.com/emdan310/CET-skills
 ## Steps
 
 1. **Get the setup file**, [`cet-skills-setup.md`](cet-skills-setup.md): whoever invited you sends it, or open it here and click the download button above the file.
-2. **Drop it into the Code tab** of the Claude desktop app on your computer and press send.
+2. **On your computer, open the Claude desktop app, go to the Code tab, drop the file in, type "set me up" and press send.** It doesn't work on the phone app or a regular chat.
 
 That's it. Claude tells you anything else you need to do as it goes: click **Allow** when it asks to run a command, approve a GitHub sign-in code the first time, and click through an installer if your computer is missing the GitHub CLI or Apple's developer tools. It also accepts your GitHub invitation to this repository for you.
 
